@@ -7,7 +7,7 @@ use std::{
 use clap::Parser;
 use color_eyre::eyre;
 use inquire::{
-    CustomUserError, Editor, Text,
+    Confirm, CustomUserError, Editor, Text,
     validator::{StringValidator, Validation},
 };
 
@@ -100,6 +100,16 @@ fn main() -> eyre::Result<()> {
                         (n * power_of_10).round() / power_of_10
                     })
                     .map(|n| n.to_string())
+            }
+            FormEntry::Confirm(confirm_entry) => {
+                let mut confirm_prompt =
+                    Confirm::new(&confirm_entry.prompt).with_default(confirm_entry.default);
+
+                if let Some(help_message) = &confirm_entry.help_message {
+                    confirm_prompt = confirm_prompt.with_help_message(help_message);
+                }
+
+                confirm_prompt.prompt_skippable()?.map(|b| b.to_string())
             }
         };
 

@@ -20,6 +20,7 @@ pub enum FormEntry {
     Text(TextEntry),
     Rating(RatingEntry),
     Num(NumEntry),
+    Confirm(ConfirmEntry),
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -40,10 +41,6 @@ pub struct TextEntry {
     #[serde(default)]
     #[serde(skip_serializing_if = "is_false")]
     pub editor: bool,
-}
-
-fn is_false(b: &bool) -> bool {
-    !*b
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -71,6 +68,21 @@ pub struct NumEntry {
     #[serde(default)]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub precision: Option<usize>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConfirmEntry {
+    pub prompt: String,
+    #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub help_message: Option<String>,
+    #[serde(default)]
+    #[serde(skip_serializing_if = "is_false")]
+    pub default: bool,
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
 }
 
 #[cfg(test)]

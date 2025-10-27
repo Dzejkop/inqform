@@ -84,39 +84,3 @@ pub struct ConfirmEntry {
 fn is_false(b: &bool) -> bool {
     !*b
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn basic() {
-        let data = Form {
-            title: Some("Dail check-in".to_string()),
-            target: None,
-            entries: vec![
-                FormEntry::Auto(AutoEntry::Now),
-                FormEntry::Text(TextEntry {
-                    prompt: "There you are:".to_string(),
-                    help_message: Some("Here you go".to_string()),
-                    default_value: None,
-                    editor: true,
-                }),
-                FormEntry::Rating(RatingEntry {
-                    prompt: "Rate your symptoms".to_string(),
-                    help_message: None,
-                    max_value: 5,
-                }),
-            ],
-        };
-
-        println!("Yaml:");
-        println!("{}", serde_yaml::to_string(&data).unwrap());
-        println!("Json:");
-        println!("{}", serde_json::to_string_pretty(&data).unwrap());
-        println!("Toml:");
-        println!("{}", toml::ser::to_string_pretty(&data).unwrap());
-
-        panic!();
-    }
-}

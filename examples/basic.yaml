@@ -1,0 +1,17 @@
+title: Basic
+target: testing/daily.csv
+entries:
+  - !auto now # the current date and time in local timezone
+  - !rating # enter a number between 0 and `max_value`
+    prompt: "Rate your mood today"
+    help_message: "on a scale of 0-10"
+    max_value: 10
+  - !confirm # a Simple yes/no field
+    prompt: "Do you aggree?"
+  - !num
+    prompt: "How many fingers do you have today?"
+    min: 0
+    precision: 0 # the number of decimal places
+  - !text
+    prompt: "Write a short story"
+    editor: true # Will use your $EDITOR

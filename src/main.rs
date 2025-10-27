@@ -130,11 +130,16 @@ fn main() -> eyre::Result<()> {
         return Ok(());
     };
 
+    if let Some(parent) = target.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+
     let mut f = OpenOptions::new()
         .write(true)
         .truncate(false)
         .create(true)
         .open(target)?;
+
     f.seek(SeekFrom::End(0))?;
 
     let mut writer = csv::Writer::from_writer(f);

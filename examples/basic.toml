@@ -1,0 +1,31 @@
+title = "Basic"
+target = "testing/daily.csv"
+
+# The current date & time
+[[entries]]
+auto = "now"
+
+# A rating field
+[[entries]]
+[entries.rating]
+prompt = "Rate your mood today"
+help_message = "on a scale of 0-10"
+max_value = 10
+
+# A simple yes/no field
+[[entries]]
+[entries.confirm]
+prompt = "Do you aggree?"
+
+[[entries]]
+[entries.num]
+prompt = "How many fingers do you have today?"
+min = 0
+# The number of decimal places
+precision = 0
+
+[[entries]]
+[entries.text]
+prompt = "Write a short story"
+# Will use $EDITOR
+editor = true
